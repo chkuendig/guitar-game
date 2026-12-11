@@ -15,6 +15,7 @@ import { nearestOpenString } from '../pitch/matcher';
 import { GameEngine, TRUMPET } from '../game/engine';
 import type { GameEvent } from '../game/engine';
 import { MicInput } from '../audio/mic';
+import { createAudioContext } from '../audio/context';
 import { PluckSynth } from '../audio/pluck';
 import { playFanfare } from '../audio/fanfare';
 import { playAllTunedChime, playTunedChime } from '../audio/chime';
@@ -244,7 +245,7 @@ export class App {
     this.started = true;
     track('start', { sim: this.simMode });
     try {
-      this.ctx = new AudioContext();
+      this.ctx = createAudioContext();
       // resume() can stay pending without a user gesture (autoplay policy);
       // don't let that block the game from starting.
       await Promise.race([this.ctx.resume(), new Promise((r) => setTimeout(r, 500))]);

@@ -32,7 +32,9 @@ export class PluckSynth {
     const amp = this.ctx.createGain();
     const start = this.ctx.currentTime + delaySec;
     amp.gain.setValueAtTime(gain, start);
-    source.connect(amp).connect(this.ctx.destination);
+    // Legacy Web Audio connect() returns void, not the destination node.
+    source.connect(amp);
+    amp.connect(this.ctx.destination);
     // start() must come before stop(): Safari throws InvalidStateError
     // otherwise (that killed the song replay on iOS, 2026-11-22).
     source.start(start);

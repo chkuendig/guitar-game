@@ -16,7 +16,8 @@ export function playFanfare(ctx: AudioContext, gain = 0.25): number {
   const filter = ctx.createBiquadFilter();
   filter.type = 'lowpass';
   filter.frequency.value = 2400;
-  filter.connect(out).connect(ctx.destination);
+  filter.connect(out);
+  out.connect(ctx.destination);
   let end = 0;
   for (const [freq, start, length] of notes) {
     const osc = ctx.createOscillator();
@@ -28,7 +29,8 @@ export function playFanfare(ctx: AudioContext, gain = 0.25): number {
     env.gain.linearRampToValueAtTime(1, s + 0.03);
     env.gain.setValueAtTime(1, s + length - 0.06);
     env.gain.linearRampToValueAtTime(0, s + length);
-    osc.connect(env).connect(filter);
+    osc.connect(env);
+    env.connect(filter);
     osc.start(s);
     osc.stop(s + length + 0.02);
     end = Math.max(end, start + length);

@@ -57,6 +57,11 @@ function telemetrySink(): Plugin {
 // e.g. https://<user>.github.io/guitar-game/
 export default defineConfig({
   base: './',
+  // iOS 12.5 has native modules, but not newer JavaScript syntax (such as
+  // optional chaining). Lower both the production bundle and dev modules,
+  // including Vite's own .mjs hot-reload client.
+  build: { target: 'safari12' },
+  esbuild: { target: 'safari12', include: /\.(m?ts|[jt]sx|mjs)$/ },
   plugins: [telemetrySink()],
   server: {
     // Dev server is reached through the Cloudflare route / LAN hostnames.

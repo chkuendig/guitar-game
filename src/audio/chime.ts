@@ -16,7 +16,8 @@ function bell(ctx: AudioContext, freq: number, start: number, length: number, ga
     env.gain.setValueAtTime(0, start);
     env.gain.linearRampToValueAtTime(gain * level, start + 0.01);
     env.gain.exponentialRampToValueAtTime(0.0005, start + length);
-    osc.connect(env).connect(ctx.destination);
+    osc.connect(env);
+    env.connect(ctx.destination);
     osc.start(start);
     osc.stop(start + length + 0.02);
   }

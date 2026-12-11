@@ -13,6 +13,10 @@
       }
     </script>
     <script>
+      // Vite's dev client uses globalThis, which older Safari lacks.
+      if ('%DEV%' === 'true' && typeof window.globalThis === 'undefined') {
+        window.globalThis = window;
+      }
       // ?play = play-test mode: never connect to Vite's HMR socket, so file
       // edits don't reload the page mid-game. A socket that never opens and
       // never closes keeps the Vite client idle (a closed one makes it reload).

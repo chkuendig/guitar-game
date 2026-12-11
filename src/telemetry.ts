@@ -77,7 +77,7 @@ export function installTelemetry(): void {
       try {
         const stream = await original.call(this ?? md, constraints);
         const tr = stream.getAudioTracks()[0];
-        track('mic.granted', { label: tr?.label, settings: tr?.getSettings() });
+        track('mic.granted', { label: tr?.label, settings: tr?.getSettings?.() });
         tr?.addEventListener('ended', () => track('mic.ended'));
         return stream;
       } catch (err) {
@@ -103,19 +103,8 @@ export function installTelemetry(): void {
       if (text) track('ui.message', { text: text.slice(0, 120) });
     }).observe(msg, { childList: true, characterData: true, subtree: true });
   };
-  queueMicrotask(watchText);
-
-  // Wrap AudioContext: log creation, sample rate and state changes.
-  const AC = window.AudioContext;
-  if (AC) {
-    window.AudioContext = class extends AC {
-      constructor(opts?: AudioContextOptions) {
-        super(opts);
-        track('audio.context', { state: this.state, sampleRate: this.sampleRate, baseLatency: this.baseLatency });
-        this.addEventListener('statechange', () => track('audio.state', { state: this.state }));
-      }
-    };
-  }
+  // Unlike queueMicrotask, promises also work on iOS 12.
+  void Promise.resolve().then(watchText);
 
   document.addEventListener('visibilitychange', () => {
     track('visibility', { state: document.visibilityState });

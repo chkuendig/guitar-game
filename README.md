@@ -72,6 +72,13 @@ npm run build     # tsc --noEmit + vite build into dist/
 - `localhost` works everywhere for development.
 - The Paseo dev proxy URL (HTTPS) also works if it is reachable from the device.
 
+For older iPhones and iPads, the build targets Safari 12 (iOS 12.5).
+The game uses `webkitAudioContext` and a silent PCM capture callback where
+needed instead of the newer floating-point analyser API. Open the game in
+Safari itself over HTTPS, not an embedded browser or standalone home-screen
+web app, which may not have microphone access on old iOS. Actual microphone
+capture and playback on iOS 12.5 still need to be verified on a device.
+
 ## Deploying
 
 The build is subpath-safe (relative asset base in `vite.config.ts`). To deploy
